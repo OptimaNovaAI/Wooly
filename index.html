@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI for Woolly: Leading the Field</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1f2937;
+    background: #f8f9fa;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 920px;
+    margin: 0 auto;
+    background: #ffffff;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 50%, #6d28d9 100%);
+    color: #ffffff;
+    padding: 48px 56px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: -60px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(192,38,211,0.35) 0%, rgba(192,38,211,0) 70%);
+  }
+  .hero .label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c4b5fd;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .hero .subtitle {
+    font-size: 17px;
+    color: #e5e7eb;
+    margin-bottom: 28px;
+    max-width: 640px;
+  }
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 24px;
+  }
+  .hero-meta div .k {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #c4b5fd;
+    margin-bottom: 4px;
+  }
+  .hero-meta div .v {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  .quote-band {
+    background: #f8f9fa;
+    border-left: 4px solid #c026d3;
+    padding: 24px 56px;
+    font-size: 17px;
+    font-style: italic;
+    color: #2d2d44;
+  }
+  .section {
+    padding: 36px 56px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .section h2 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #6d28d9;
+    margin-bottom: 20px;
+    border-left: 3px solid #6d28d9;
+    padding-left: 12px;
+  }
+  .section h3 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .section p {
+    color: #4b5563;
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .phase {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    border-top: 3px solid #6d28d9;
+  }
+  .phase:nth-child(2) { border-top-color: #c026d3; }
+  .phase:nth-child(3) { border-top-color: #3b82f6; }
+  .phase .num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #6d28d9;
+    margin-bottom: 6px;
+  }
+  .phase:nth-child(2) .num { color: #c026d3; }
+  .phase:nth-child(3) .num { color: #3b82f6; }
+  .phase .title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 4px;
+  }
+  .phase .when {
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 12px;
+  }
+  .phase ul {
+    list-style: none;
+    padding: 0;
+  }
+  .phase ul li {
+    font-size: 13px;
+    color: #4b5563;
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .phase ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6d28d9;
+  }
+  .phase:nth-child(2) ul li::before { background: #c026d3; }
+  .phase:nth-child(3) ul li::before { background: #3b82f6; }
+
+  .blocks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .block {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 18px;
+  }
+  .block .b-time {
+    font-size: 11px;
+    font-weight: 700;
+    color: #c026d3;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .block .b-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+  }
+  .block .b-desc {
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.5;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .pill {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #2d2d44;
+    text-align: center;
+  }
+
+  .options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .opt {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+  }
+  .opt.recommended {
+    border: 2px solid #6d28d9;
+    background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%);
+    box-shadow: 0 8px 24px rgba(109, 40, 217, 0.08);
+  }
+  .opt .badge {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    background: #6d28d9;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .opt .opt-name {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #6b7280;
+    margin-bottom: 6px;
+  }
+  .opt .opt-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .opt .opt-price {
+    font-size: 30px;
+    font-weight: 700;
+    color: #6d28d9;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+  }
+  .opt .opt-price small {
+    font-size: 13px;
+    font-weight: 500;
+    color: #6b7280;
+    letter-spacing: 0;
+  }
+  .opt ul {
+    list-style: none;
+    padding: 0;
+  }
+  .opt ul li {
+    font-size: 13px;
+    color: #374151;
+    padding: 6px 0 6px 22px;
+    position: relative;
+    line-height: 1.45;
+  }
+  .opt ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    color: #10b981;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .value-note {
+    background: #faf5ff;
+    border: 1px solid #e9d5ff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: #4b5563;
+    line-height: 1.6;
+  }
+  .value-note strong {
+    color: #6d28d9;
+    font-weight: 700;
+  }
+
+  .partnership {
+    background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%);
+  }
+  .partnership .p-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .partnership .p-item {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #374151;
+    line-height: 1.5;
+  }
+  .partnership .p-item strong {
+    color: #1a1a2e;
+    display: block;
+    margin-bottom: 3px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .phase2 {
+    background: #1a1a2e;
+    color: #e5e7eb;
+    padding: 32px 56px;
+  }
+  .phase2 h2 {
+    color: #c4b5fd;
+    border-left-color: #c026d3;
+  }
+  .phase2 .p2-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .phase2 .p2-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #e5e7eb;
+  }
+  .phase2 .funding-note {
+    background: rgba(192, 38, 211, 0.08);
+    border-left: 3px solid #c026d3;
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    font-size: 14px;
+    color: #f3e8ff;
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  .next {
+    padding: 36px 56px;
+    background: #f8f9fa;
+  }
+  .next-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .step {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 18px;
+    border-top: 3px solid #6d28d9;
+  }
+  .step .step-num {
+    width: 28px;
+    height: 28px;
+    background: #6d28d9;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  .step .step-t {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 4px;
+  }
+  .step .step-d {
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.45;
+  }
+
+  .footer {
+    background: #1a1a2e;
+    color: #9ca3af;
+    padding: 28px 56px;
+    text-align: center;
+    font-size: 12px;
+  }
+  .footer .contact {
+    color: #ffffff;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .footer .contact-meta {
+    color: #c4b5fd;
+    margin-bottom: 14px;
+  }
+  .footer .conf {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 14px;
+    margin-top: 14px;
+    font-size: 11px;
+    color: #6b7280;
+    letter-spacing: 0.5px;
+  }
+
+  @media print {
+    body { background: #ffffff; }
+    .page { box-shadow: none; max-width: 100%; }
+    .section, .next, .phase2, .quote-band { padding: 24px 40px; }
+    .hero { padding: 32px 40px 28px; }
+    .footer { padding: 20px 40px; }
+  }
+  @media (max-width: 720px) {
+    .hero, .section, .next, .phase2, .footer, .quote-band { padding-left: 24px; padding-right: 24px; }
+    .timeline, .blocks, .options, .next-grid, .phase2 .p2-grid, .partnership .p-grid { grid-template-columns: 1fr; }
+    .pillars { grid-template-columns: repeat(2, 1fr); }
+    .hero-meta { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="label">Prepared for Kimberly E. Douglas · Woolly Mammoth Theatre Company</div>
+    <h1>AI for Woolly: Leading the Field</h1>
+    <div class="subtitle">A 3-hour leadership retreat workshop, anchored by pre-work and followed by department-specific 30-60-90 day plans. Built to honor Woolly's legacy as a field leader and to set the foundation for AI fluency across the institution as it enters its next chapter under new artistic leadership.</div>
+    <div class="hero-meta">
+      <div><div class="k">Date</div><div class="v">Wednesday, July 29</div></div>
+      <div><div class="k">Format</div><div class="v">3-hour afternoon session</div></div>
+      <div><div class="k">Audience</div><div class="v">Core Leadership Team (8)</div></div>
+      <div><div class="k">Location</div><div class="v">Woolly or Eaton Hotel</div></div>
+    </div>
+  </div>
+
+  <div class="quote-band">
+    "For 46 years, Woolly has set the pace in American theater. The next chapter has AI in it. Let's write it together."
+  </div>
+
+  <div class="section">
+    <h2>The Engagement</h2>
+    <h3>Three connected phases. One coherent experience.</h3>
+    <p>This is not a one-off keynote. The pre-work shapes the room. The workshop sparks the conversation. The post-deliverable converts the conversation into action that every department owns.</p>
+    <div class="timeline">
+      <div class="phase">
+        <div class="num">Phase 1</div>
+        <div class="title">Pre-Work</div>
+        <div class="when">June 15 to July 28</div>
+        <ul>
+          <li>AI Readiness pre-survey to all 8 leaders (10 min, individual)</li>
+          <li>Spectrix capability review and AI-augmentation memo</li>
+          <li>1:1 prep call with Kimberly</li>
+          <li>Targeted prep notes for Kristen and Sonya</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="num">Phase 2</div>
+        <div class="title">The Workshop</div>
+        <div class="when">Wednesday, July 29 (PM)</div>
+        <ul>
+          <li>3 hours, fully interactive</li>
+          <li>Live demos, breakouts, fireside chat</li>
+          <li>Designed for a "respond, refine, amplify" team dynamic</li>
+          <li>Each leader leaves with a draft plan</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="num">Phase 3</div>
+        <div class="title">Department Plans</div>
+        <div class="when">August 1 to August 15</div>
+        <ul>
+          <li>One 30-60-90 day plan per department</li>
+          <li>Stakeholder maps and conversation prompts</li>
+          <li>Workshop recap and AI policy starter</li>
+          <li>30-min follow-up call with leadership</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Inside the Workshop</h2>
+    <h3>Three blocks, structured for energy and momentum.</h3>
+    <div class="blocks">
+      <div class="block">
+        <div class="b-time">Block 1 · 60 min</div>
+        <div class="b-title">The Art and Evolution of AI</div>
+        <div class="b-desc">A concise history of AI and a tour of how it's being used across music, dance, theater, opera, and the visual arts. Live demos that show, not tell. Designed to demystify and to honor the craft.</div>
+      </div>
+      <div class="block">
+        <div class="b-time">Block 2 · 60 min</div>
+        <div class="b-title">Spectrix Amplified</div>
+        <div class="b-desc">Three weeks into the new CRM, the question becomes: how do we make 30+ years of audience and donor data work harder? Live demonstration of AI on top of Spectrix for philanthropy, marketing, and audience intelligence.</div>
+      </div>
+      <div class="block">
+        <div class="b-time">Block 3 · 60 min</div>
+        <div class="b-title">Department Visioning</div>
+        <div class="b-desc">Breakouts where each leader drafts their 30-60-90 day plan. Closes with a fireside chat between Joe and Kimberly. Every person commits to one concrete next step before they leave the room.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Pillars Covered</h2>
+    <h3>Mapped to the priorities you named.</h3>
+    <div class="pillars">
+      <div class="pill">Internal efficiency</div>
+      <div class="pill">Cross-department flow</div>
+      <div class="pill">Spectrix amplification</div>
+      <div class="pill">Philanthropic visibility</div>
+      <div class="pill">Artist tools and IP</div>
+      <div class="pill">Accessibility and disability justice</div>
+      <div class="pill">Community and youth engagement</div>
+      <div class="pill">AI policy and governance</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Investment</h2>
+    <h3>Two ways to start. Both designed to fit your retreat envelope.</h3>
+    <div class="options">
+      <div class="opt">
+        <div class="opt-name">Option A</div>
+        <div class="opt-title">The Workshop</div>
+        <div class="opt-price">$3,500 <small>flat fee</small></div>
+        <ul>
+          <li>3-hour facilitated workshop on July 29</li>
+          <li>Custom workshop design grounded in Woolly's pillars</li>
+          <li>AI Readiness pre-survey for all 8 leaders</li>
+          <li>Live demos and interactive breakouts</li>
+          <li>Fireside chat with Kimberly</li>
+          <li>Light recap memo within 5 days</li>
+        </ul>
+      </div>
+      <div class="opt recommended">
+        <div class="badge">RECOMMENDED</div>
+        <div class="opt-name">Option B</div>
+        <div class="opt-title">Workshop + Department Plans</div>
+        <div class="opt-price">$5,500 <small>bundle</small></div>
+        <ul>
+          <li>Everything in Option A</li>
+          <li>Targeted prep notes for Kristen and Sonya</li>
+          <li>30-60-90 day plan per department (8 plans)</li>
+          <li>Spectrix AI-augmentation memo</li>
+          <li>AI policy starter framework</li>
+          <li>30-min follow-up call with leadership</li>
+        </ul>
+      </div>
+    </div>
+    <div class="value-note">
+      <strong>A note on value.</strong> The standard market rate for a custom-designed AI workshop with the deliverables in Option B is $12,500 to $18,000. We are pricing this engagement at below-market because we believe in Woolly's role as a field leader, and because we are committed to a multi-year partnership. The quality is identical to what we deliver Fortune 500 clients. The price reflects the partnership.
+    </div>
+  </div>
+
+  <div class="section partnership">
+    <h2>The Partnership</h2>
+    <h3>This is bilateral. Here's what each side brings.</h3>
+    <div class="p-grid">
+      <div class="p-item">
+        <strong>OptimaNova brings</strong>
+        Workshop design, facilitation, deliverables, and a long-term commitment to Woolly's success across multiple phases of work. We treat this as a flagship engagement in the DC arts sector.
+      </div>
+      <div class="p-item">
+        <strong>Woolly brings</strong>
+        A leadership team ready to engage, permission to feature this engagement as a case study (with your review and approval), a written testimonial within 30 days, and openness to one warm peer introduction in the DC arts community.
+      </div>
+      <div class="p-item">
+        <strong>Together we pursue</strong>
+        Joint grant applications for Phase 2 funding. Foundations including Mellon, Knight, and Bloomberg Philanthropies are actively funding AI implementation in the arts. The workshop is the foundation. The grants are how we scale.
+      </div>
+      <div class="p-item">
+        <strong>The longer view</strong>
+        A great workshop on July 29 anchors a 12 to 18 month relationship that positions Woolly as the AI-fluent regional theater other companies study. That's the legacy frame.
+      </div>
+    </div>
+  </div>
+
+  <div class="phase2">
+    <h2>What Comes After July 29</h2>
+    <p style="color: #d1d5db; font-size: 14px; margin-bottom: 16px;">The workshop is the on-ramp. Phase 2 is where the institution transforms. Scoped separately based on what surfaces in the room and pursued together through grant funding, not your operating budget.</p>
+    <div class="p2-grid">
+      <div class="p2-item">AI Discovery + Policy + Governance</div>
+      <div class="p2-item">AI on Spectrix Intelligence Layer</div>
+      <div class="p2-item">Department-Specific Training</div>
+      <div class="p2-item">Annual Report at 50 (AI-assisted)</div>
+      <div class="p2-item">Accessibility AI Toolkit</div>
+      <div class="p2-item">Playwright IP and Tools Guide</div>
+      <div class="p2-item">Community and Youth Curriculum</div>
+      <div class="p2-item">AI-themed audience programming</div>
+      <div class="p2-item">Joint Grant Strategy Pursuit</div>
+    </div>
+    <div class="funding-note">
+      <strong style="color: #ffffff;">A different funding model.</strong> Phase 2 work does not come from your operating budget. We pursue it together through joint grant applications, leveraging foundations actively investing in AI for the arts. Our job is to make the case. Your job is to lead the work. OptimaNova has active partnerships with Joe's Movement Emporium and Greater Washington Community Foundation that serve as templates for Woolly's path.
+    </div>
+  </div>
+
+  <div class="next">
+    <h2 style="font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #6d28d9; margin-bottom: 20px; border-left: 3px solid #6d28d9; padding-left: 12px;">Next Steps</h2>
+    <div class="next-grid">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-t">Review and Select</div>
+        <div class="step-d">Choose Option A or B based on what fits the budget and the moment.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-t">Confirm Scope</div>
+        <div class="step-d">30-min follow-up call to walk through the workshop design and lock the agenda.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-t">Launch</div>
+        <div class="step-d">Invoice issued by mid-June. Pre-survey deploys mid-July. Workshop on July 29.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="contact">Joe Paul · Founder &amp; CEO · OptimaNova AI</div>
+    <div class="contact-meta">joepaul@optimanova.ai &nbsp; · &nbsp; (202) 553-7718 &nbsp; · &nbsp; optimanova.ai</div>
+    <div class="conf">CONFIDENTIAL · PREPARED EXCLUSIVELY FOR KIMBERLY E. DOUGLAS AND THE WOOLLY MAMMOTH THEATRE COMPANY LEADERSHIP TEAM · MAY 7, 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
